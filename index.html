@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RISHI AI CLASSES</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+color:white;
+background:
+radial-gradient(ellipse at 15% 10%,#4934a5 0%,transparent 35%),
+radial-gradient(ellipse at 90% 40%,#075a91 0%,transparent 35%),
+linear-gradient(135deg,#080e25,#101735,#11102c);
+min-height:100vh;
+}
+header{
+background:#101a35dd;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #ffffff20;
+padding:18px 5%;
+display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:12px;
+position:sticky;top:0;z-index:5;
+}
+.logo{font-size:21px;font-weight:900;color:#a5a8ff}
+.logo span{color:#51d9ff}
+nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+nav a{color:#dce5ff;text-decoration:none;font-size:13px}
+nav a:hover{color:#6cddff}
+button{
+border:0;border-radius:10px;padding:11px 17px;
+color:white;background:linear-gradient(110deg,#6554ec,#078bdc);
+font-weight:bold;cursor:pointer;transition:.2s;
+}
+button:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.hero{text-align:center;padding:65px 15px 40px}
+.hero h1{font-size:clamp(30px,6vw,54px);margin-bottom:15px}
+.hero h1 span{background:linear-gradient(90deg,#8a91ff,#4ee1ff);
+-webkit-background-clip:text;color:transparent}
+.hero p{color:#abb9d9;line-height:1.8}
+.container{width:93%;max-width:1150px;margin:auto}
+.heading{font-size:23px;margin:25px 0 18px}
+.heading span{color:#64d9ff}
+.classes{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+gap:14px;
+}
+.class-card{
+background:linear-gradient(145deg,#202e58,#141c38);
+border:1px solid #6276bb55;
+padding:22px 10px;border-radius:16px;text-align:center;
+cursor:pointer;box-shadow:0 8px 25px #0004;
+transition:.25s;
+}
+.class-card:hover,.class-card.active{
+border-color:#65d9ff;
+background:linear-gradient(145deg,#3c3b8e,#153c68);
+transform:translateY(-5px);
+}
+.class-card b{font-size:28px;color:#77dfff}
+.class-card p{font-size:12px;color:#bdc9e8;margin-top:8px}
+.panel{
+background:linear-gradient(145deg,#172443eF,#111a34f5);
+border:1px solid #ffffff1c;border-radius:20px;
+padding:22px;margin-top:25px;
+box-shadow:0 15px 40px #0003;
+}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select{
+width:100%;min-width:0;
+background:#0c1530;border:1px solid #40547d;
+color:white;padding:13px;border-radius:10px;outline:none;
+}
+.toolbar input{flex:2}
+.toolbar select{flex:1}
+.notes{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+.note{
+background:linear-gradient(145deg,#23345c,#17213d);
+border:1px solid #526ba655;border-radius:15px;
+padding:17px;min-width:0;
+}
+.note h3{font-size:16px;margin:10px 0}
+.note p{font-size:12px;color:#aabbdc;margin:7px 0}
+.pdf-icon{font-size:35px}
+.tag{
+display:inline-block;background:#353b79;color:#a9dfff;
+padding:5px 9px;border-radius:20px;font-size:11px;
+}
+.empty{text-align:center;padding:35px;color:#9aaaca}
+.modal{
+display:none;position:fixed;inset:0;background:#000b;
+align-items:center;justify-content:center;padding:15px;z-index:20;
+}
+.modal-box{
+background:#172342;border:1px solid #627bc0;
+padding:23px;border-radius:18px;width:min(420px,100%);
+box-shadow:0 15px 45px #0008;
+}
+.modal-box h2{margin-bottom:15px}
+.modal-box input,.modal-box select{margin:7px 0}
+.ai-button{
+position:fixed;bottom:20px;right:20px;
+border-radius:50%;width:60px;height:60px;font-size:24px;
+box-shadow:0 5px 25px #6555ff88;z-index:8;
+}
+.chat{
+display:none;position:fixed;right:12px;bottom:90px;
+width:min(350px,92vw);height:420px;
+background:#121e3b;border:1px solid #6478b5;
+border-radius:17px;z-index:9;overflow:hidden;
+flex-direction:column;
+}
+.chat-head{background:#293b78;padding:15px;font-weight:bold}
+.chat-body{flex:1;overflow:auto;padding:12px;font-size:13px}
+.message{padding:10px;margin:8px 0;background:#263657;border-radius:10px}
+.user-message{background:#43367c;text-align:right}
+.chat-foot{display:flex;gap:7px;padding:10px}
+.chat-foot input{flex:1}
+footer{text-align:center;padding:35px;color:#8c9ab9;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">RISHI <span>AI</span> CLASSES</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#classes">Classes</a>
+<a href="#library">PDF Library</a>
+<a href="#about">About</a>
+<button onclick="openLogin()">Admin Login</button>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Welcome to <span>RISHI AI CLASSES</span></h1>
+<p>Your Smart Learning Partner – Class 1 to Class 12</p>
+<p>Learn Smart. Grow Smart. Achieve More.</p>
+<br>
+<button onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">
+Explore Classes ↓
+</button>
+</section>
+
+<main class="container">
+<section id="classes">
+<h2 class="heading">🎓 Select Your <span>Class</span></h2>
+<div class="classes" id="classGrid"></div>
+</section>
+
+<section class="panel" id="library">
+<h2 class="heading">📚 Premium PDF <span>Notes Library</span></h2>
+<p style="color:#a9b9d8;font-size:13px">
+Explore your class-wise study materials and handwritten notes.
+</p>
+<div class="toolbar">
+<input id="search" placeholder="🔍 Search notes or chapter..." oninput="renderNotes()">
+<select id="subjectFilter" onchange="renderNotes()">
+<option value="">All Subjects</option>
+<option>Mathematics</option>
+<option>Science</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Social Science</option>
+<option>Computer</option>
+<option>Other</option>
+</select>
+</div>
+<p id="classLabel" style="color:#69d7ff;margin-bottom:15px">
+Select a class to explore study materials.
+</p>
+<div class="notes" id="notesList">
+<div class="empty">📂 No notes posted yet.</div>
+</div>
+</section>
+
+<section class="panel" id="about">
+<h2 class="heading">About <span>Rishi AI Classes</span></h2>
+<p style="color:#b5c4df;line-height:1.8">
+Rishi AI Classes is an educational learning platform
+for students from Class 1 to Class 12. Find PDF notes,
+handwritten study materials and educational resources.
+</p>
+</section>
+</main>
+
+<button class="ai-button" onclick="toggleChat()">🤖</button>
+<div class="chat" id="chat">
+<div class="chat-head">
+Rishi AI Guru 🤖
+<span onclick="toggleChat()" style="float:right;cursor:pointer">✕</span>
+</div>
+<div class="chat-body" id="chatBody">
+<div class="message">Hello! I am Rishi AI Guru. Ask me your study questions!</div>
+</div>
+<div class="chat-foot">
+<input id="question" placeholder="Ask your question..." onkeydown="if(event.key==='Enter')askAI()">
+<button onclick="askAI()">Send</button>
+</div>
+</div>
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<h2>🔐 Admin Login</h2>
+<input type="password" id="password" placeholder="Enter Admin Password">
+<button onclick="login()">Login</button>
+<button onclick="closeLogin()" style="background:#53617e">Cancel</button>
+<p id="loginError" style="color:#ff8d9c;margin-top:10px"></p>
+</div>
+</div>
+
+<div class="modal" id="uploadModal">
+<div class="modal-box">
+<h2>📤 Admin Dashboard</h2>
+<p style="color:#aab9d8;font-size:12px;margin-bottom:12px">
+Upload your own PDF and handwritten notes.
+</p>
+<input id="noteTitle" placeholder="Notes Title">
+<input id="chapter" placeholder="Chapter Name">
+<select id="uploadClass"></select>
+<select id="uploadSubject">
+<option>Mathematics</option>
+<option>Science</option>
+<option>English</option>
+<option>Hindi</option>
+<option>Social Science</option>
+<option>Computer</option>
+<option>Other</option>
+</select>
+<select id="noteType">
+<option>PDF Notes</option>
+<option>Handwritten Notes</option>
+</select>
+<input type="file" id="noteFile" accept=".pdf,image/*">
+<button onclick="uploadNote()">Post Notes</button>
+<button onclick="logout()" style="background:#53617e">Logout</button>
+<p id="status" style="color:#76dfff;font-size:12px;margin-top:10px"></p>
+</div>
+</div>
+
+<footer>© 2027 RISHI AI CLASSES | All Rights Reserved.</footer>
+
+<script>
+/* DEMO ONLY: use Firebase Authentication before publishing.
+   Change this placeholder password for local testing. */
+const ADMIN_PASSWORD="CHANGE_ME";
+let isAdmin=false;
+let selectedClass=0;
+let db;
+
+const request=indexedDB.open("RishiClassesPremium",1);
+
+request.onupgradeneeded=e=>{
+ db=e.target.result;
+ db.createObjectStore("notes",{keyPath:"id",autoIncrement:true});
+};
+request.onsuccess=e=>{
+ db=e.target.result;
+ renderNotes();
+};
+request.onerror=()=>alert("Unable to open local notes storage.");
+
+const grid=document.getElementById("classGrid");
+const uploadClass=document.getElementById("uploadClass");
+
+for(let i=1;i<=12;i++){
+ const card=document.createElement("div");
+ card.className="class-card";
+ const number=document.createElement("b");
+ number.textContent=i;
+ const label=document.createElement("p");
+ label.textContent="CLASS "+i;
+ card.append(number,label);
+ card.onclick=()=>selectClass(i,card);
+ grid.appendChild(card);
+
+ const option=document.createElement("option");
+ option.value=i;
+ option.textContent="Class "+i;
+ uploadClass.appendChild(option);
+}
+
+function selectClass(n,card){
+ selectedClass=n;
+ document.querySelectorAll(".class-card").forEach(c=>c.classList.remove("active"));
+ card.classList.add("active");
+ renderNotes();
+ document.getElementById("library").scrollIntoView({behavior:"smooth"});
+}
+
+function renderNotes(){
+ if(!db)return;
+ const list=document.getElementById("notesList");
+ list.innerHTML="";
+ const query=document.getElementById("search").value.toLowerCase();
+ const subject=document.getElementById("subjectFilter").value;
+
+ document.getElementById("classLabel").textContent=
+ selectedClass?"Showing Class "+selectedClass+" Notes":"Showing All Class Notes";
+
+ db.transaction("notes","readonly").objectStore("notes").getAll().onsuccess=e=>{
+ const results=e.target.result.filter(n=>
+ (!selectedClass||Number(n.classNum)===selectedClass)&&
+ (!subject||n.subject===subject)&&
+ (n.title.toLowerCase().includes(query)||n.chapter.toLowerCase().includes(query))
+ ).reverse();
+
+ if(!results.length){
+ list.innerHTML='<div class="empty">📂 No notes available yet. Please check again later.</div>';
+ return;
+ }
+
+ results.forEach(n=>{
+ const card=document.createElement("div");
+ card.className="note";
+ const icon=document.createElement("div");
+ icon.className="pdf-icon";
+ icon.textContent=n.file.type.startsWith("image/")?"🖼️":"📕";
+ const title=document.createElement("h3");
+ title.textContent=n.title;
+ const details=document.createElement("p");
+ details.textContent="Class "+n.classNum+" • "+n.subject;
+ const chapter=document.createElement("p");
+ chapter.textContent="Chapter: "+n.chapter;
+ const tag=document.createElement("span");
+ tag.className="tag";
+ tag.textContent=n.type;
+ const br=document.createElement("br");
+ const view=document.createElement("button");
+ view.textContent="View";
+ view.onclick=()=>viewFile(n);
+ const download=document.createElement("button");
+ download.textContent="Download";
+ download.style.background="linear-gradient(110deg,#137caa,#3651a9)";
+ download.onclick=()=>downloadFile(n);
+
+ card.append(icon,title,details,chapter,tag,br,view,download);
+
+ if(isAdmin){
+ const del=document.createElement("button");
+ del.textContent="Delete";
+ del.style.background="#b63e65";
+ del.onclick=()=>deleteNote(n.id);
+ card.appendChild(del);
+ }
+ list.appendChild(card);
+ });
+ };
+}
+
+function viewFile(n){
+ const url=URL.createObjectURL(n.file);
+ window.open(url,"_blank");
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function downloadFile(n){
+ const url=URL.createObjectURL(n.file);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=n.file.name;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+function openLogin(){
+ document.getElementById("loginModal").style.display="flex";
+}
+function closeLogin(){
+ document.getElementById("loginModal").style.display="none";
+}
+function login(){
+ if(ADMIN_PASSWORD==="CHANGE_ME"){
+ document.getElementById("loginError").textContent="Set your demo password in the code first.";
+ return;
+ }
+ if(document.getElementById("password").value===ADMIN_PASSWORD){
+ isAdmin=true;
+ closeLogin();
+ document.getElementById("uploadModal").style.display="flex";
+ renderNotes();
+ }else{
+ document.getElementById("loginError").textContent="Incorrect password!";
+ }
+}
+function logout(){
+ isAdmin=false;
+ document.getElementById("uploadModal").style.display="none";
+ renderNotes();
+}
+function uploadNote(){
+ if(!isAdmin)return;
+ const title=document.getElementById("noteTitle").value.trim();
+ const chapter=document.getElementById("chapter").value.trim();
+ const file=document.getElementById("noteFile").files[0];
+ const classNum=document.getElementById("uploadClass").value;
+ const subject=document.getElementById("uploadSubject").value;
+ const type=document.getElementById("noteType").value;
+ const status=document.getElementById("status");
+
+ if(!title||!chapter||!file){
+ status.textContent="Please fill all fields and select a file.";
+ return;
+ }
+ if(file.type!=="application/pdf"&&!file.type.startsWith("image/")){
+ status.textContent="Only PDF and image files are allowed.";
+ return;
+ }
+ if(file.size>20*1024*1024){
+ status.textContent="File must be smaller than 20 MB.";
+ return;
+ }
+
+ const tx=db.transaction("notes","readwrite");
+ tx.objectStore("notes").add({title,chapter,file,classNum,subject,type});
+ tx.oncomplete=()=>{
+ status.textContent="Notes posted successfully!";
+ document.getElementById("noteTitle").value="";
+ document.getElementById("chapter").value="";
+ document.getElementById("noteFile").value="";
+ renderNotes();
+ };
+ tx.onerror=()=>status.textContent="Upload failed.";
+}
+
+function deleteNote(id){
+ if(!isAdmin||!confirm("Delete this note?"))return;
+ const tx=db.transaction("notes","readwrite");
+ tx.objectStore("notes").delete(id);
+ tx.oncomplete=renderNotes;
+}
+
+function toggleChat(){
+ const chat=document.getElementById("chat");
+ chat.style.display=chat.style.display==="flex"?"none":"flex";
+}
+function askAI(){
+ const input=document.getElementById("question");
+ const q=input.value.trim();
+ if(!q)return;
+ const body=document.getElementById("chatBody");
+ const user=document.createElement("div");
+ user.className="message user-message";
+ user.textContent=q;
+ body.appendChild(user);
+ input.value="";
+ const reply=document.createElement("div");
+ reply.className="message";
+ reply.textContent="Rishi AI Guru needs a secure AI API connection to answer questions. Connect an AI backend to activate real AI responses.";
+ body.appendChild(reply);
+ body.scrollTop=body.scrollHeight;
+}
+</script>
+</body>
+</html>
